@@ -1,189 +1,211 @@
-# Paper Reader
+<div align="center">
 
-A DeepSeek Harness bundle for reading papers in a **sentence-aligned
-Chinese/English** edition. The plugin opens in a focused full-screen page with a
-back control to DSH. For PDF-backed editions, the Chinese translation reads as a
-continuous article in the left half while the original PDF pages sit in a
-reader filling the entire right half, edge to edge and top to bottom. The PDF
-reader has page navigation, zoom, a hand/pan tool, and page-fit controls;
-clicking a Chinese sentence pairs it with the corresponding region. The Chinese
-column follows a blog-style reading measure: system CJK sans, compact 1.8
-leading, left alignment, and bold page-section headings. Figures, tables, and equations remain original,
-untranslated material, and the translation surfaces a notice and page index for
-them. A text-only layout is still used for the seeded sample and for older
-library entries.
+<img src="icon.svg" width="96" alt="Paper Reader" />
 
-## Open it
+# Paper Reader · 论文精读
 
-After enabling the bundle, select **Paper Reader** in the left sidebar. A sample
-excerpt from *Attention Is All You Need* is seeded on first activation. The
-library is global to this DSH profile; it is not part of any Session transcript.
+**为 [DeepSeek Harness (DSH)](https://github.com/deepseek-ai) 打造的中英逐句对照论文阅读插件**
 
-## Read a new paper
+左边是流畅的中文译文,右边是原版 PDF,点一句话,原文位置立刻高亮。
 
-Open **Paper Reader** in the left sidebar and use the **Add a paper** strip at
-the top of the library:
+[中文](README.md) · [English](README.en.md)
 
-1. Choose a PDF, or drop it anywhere on the Paper Reader page.
-2. DSH creates a dedicated import conversation in the current workspace and is
-   prompted automatically to extract, translate, and publish the PDF-backed
-   edition. For a long paper, the first translated chunk (title, headings,
-   abstract, and opening prose) is published as a readable **draft**; the panel
-   opens that draft instead of waiting for the whole paper. The progress screen
-   mirrors the import conversation in DSH form: reasoning/thinking text as it
-   streams, every tool call with its arguments, status, and result, plus
-   approval prompts and failures.
-3. The import conversation runs in the background, so you can return to DSH and
-   keep working while the paper is processed. While a draft is open, the
-   untranslated sentences show (“翻译中…” / “Translating…”) and the reader polls
-   the library; each translated wave fills more of the text automatically, and
-   the final complete edition replaces the draft without a page reload. Keep the
-   Paper Reader panel open to watch progress. If the progress screen reports
-   that DSH could not create the import conversation in time, reload the DSH
-   page and try the upload again; this is usually a stale page or an exhausted
-   browser connection.
+![license](https://img.shields.io/badge/license-MIT-blue)
+![platform](https://img.shields.io/badge/platform-DSH%20Web-orange)
+![lang](https://img.shields.io/badge/translation-EN%20→%20中文-brightgreen)
 
-In the finished reader, clicking a Chinese sentence or releasing a text
-selection inside one moves that sentence to the vertical center of the reading
-column (typewriter mode). Selecting a figure or table note lightly outlines the
-caption's source rectangle on the original PDF, which locates the item without
-covering its artwork or the surrounding prose.
+<!-- 主视觉:请替换为真实截图或 GIF,见下方「素材拍摄指南」 -->
+<img src="docs/images/hero.gif" width="880" alt="Paper Reader 演示" />
 
-You can also drop the PDF into the workspace upload folder and ask DSH manually:
+</div>
 
-```text
-/home/biribiribird/project/paper-reading-plugins/uploads/
+---
+
+## ✨ 特性一览
+
+| | 功能 | 说明 |
+|---|---|---|
+| 🔗 | **逐句对齐** | 每个中文句子都对应一个英文句子,并映射到 PDF 上的具体区域 |
+| 📄 | **双栏沉浸阅读** | 左半屏中文长文,右半屏原版 PDF 页面,铺满整个半屏 |
+| 🖱️ | **点击定位** | 点击或选中中文句子,PDF 自动跳转并高亮原文位置 |
+| ⌨️ | **打字机模式** | 被选中的句子会滚动到阅读栏的垂直中心 |
+| ⚡ | **流式翻译** | 先发布首块草稿即可开始阅读,后续分波翻译,完成后无缝替换,无需刷新 |
+| 🧮 | **富文本与公式** | 译文支持 Markdown 和 LaTeX(`$行内$`、`$$独立$$`),由 KaTeX 渲染 |
+| 🖼️ | **图表保持原样** | 图、表、公式、伪代码不翻译,只给出提示和页码索引 |
+| 💬 | **划词提问** | 选中译文后右键,把中英文、相邻图表和 PDF 裁剪图一起发给 DSH 提问 |
+| 🔍 | **PDF 工具** | 翻页、缩放、手形平移、适应页面 |
+| 🔒 | **数据本地化** | 文库存放在本地,不进入会话记录,没有额外的翻译服务 |
+
+## 🖼️ 效果展示
+
+> 下面的图片需要你自己截取,位置和命名见[素材拍摄指南](#-素材拍摄指南)。
+
+### 1. 论文文库
+
+<img src="docs/images/library.png" width="860" alt="论文文库" />
+
+### 2. 双栏对照阅读
+
+<img src="docs/images/reader.png" width="860" alt="双栏阅读器" />
+
+### 3. 点击中文句子,定位 PDF 原文
+
+<img src="docs/images/click-locate.gif" width="860" alt="点击定位" />
+
+### 4. 流式翻译:草稿逐步补全
+
+<img src="docs/images/streaming.gif" width="860" alt="流式翻译" />
+
+### 5. 划词提问
+
+<img src="docs/images/ask-card.png" width="860" alt="划词提问" />
+
+## 🚀 快速开始
+
+### 前置条件
+
+- 已安装并可运行的 **DSH**(版本 `>=0.2.0`,Web 版)
+- 系统安装 **Poppler**(提供 `pdftotext` 和 `pdftoppm`)
+
+```bash
+# Debian / Ubuntu
+sudo apt install poppler-utils
+# macOS
+brew install poppler
 ```
 
-or attach it directly in the chat. The bundled `paper-reader` skill is in the
-session catalog. It adds the PDF path as `sourcePdf`; the Host renders the
-original pages, maps each English sentence to a PDF region, and publishes both
-the PDF view and the Chinese translation. If the publish result lists unmapped
-sentence IDs, those English strings need to match the PDF text more closely
-before republishing.
+### 安装
 
-The skill extracts the text layer with Poppler, reads the paper, writes a
-`paper-reader/v1` JSON document with one `en`/`zh` pair per prose sentence, and
-publishes it through the `paper_reader_publish` tool. The Paper Reader panel and
-the skill are two halves of the same bundle; neither needs a separate server.
+```bash
+git clone https://github.com/<你的用户名>/paper-reading-plugins.git
+```
 
-Opening the panel after publishing refreshes the library. Existing papers can be
-replaced by publishing the same `id`.
+然后在 DSH 中把本目录作为 bundle 启用。`cordis.patch.yml` 会把插件注册为 `@local/dsh-paper-reader`:
 
-## Streaming translation
+```yaml
+- insert:
+    - id: paper-reader
+      name: '@local/dsh-paper-reader'
+```
 
-The `paper-reader` skill front-loads the first chunk and publishes it as a draft
-with the original PDF already attached and mapped. The remaining chunks are
-translated in reading-order waves; after each wave the Host republishes a
-progress draft and reuses the rendered PDF pages, so updates are quick. The
-reader shows the translation progress in the top bar and in the library card,
-and polls the paper document only while its status is `draft`.
+启用后**重启一次 DSH Web**,让 Host 加载插件代码和内置 skill。首次激活时会自动写入示例论文《Attention Is All You Need》节选。
 
-Draft publishing and PDF reuse live in the Host; the reader polling lives in the
-Web client. A running DSH Web Host loads plugin Host code and bundled skill text
-at startup, so after updating this bundle, restart DSH Web once to enable
-streaming imports (the current paper's draft can be opened immediately).
+### 阅读一篇新论文
 
-## Rich text and media jumps
+1. 在左侧边栏点开 **Paper Reader / 论文阅读**。
+2. 在顶部 **添加论文** 区域选择 PDF,或把 PDF 直接拖到页面上。
+3. DSH 会创建一个独立的导入会话,自动完成提取、翻译、对齐和发布。
+4. 首块译文以**草稿**形式发布,点击即可开始阅读。其余部分在后台继续翻译,你可以去做别的事。
 
-Translated sentences may carry Markdown and LaTeX. The reader renders
-`**bold**`, `*italic*`, `` `code` ``, links, `$inline math$`, and
-`$$display math$$` with the Host's existing Markdown/KaTeX renderer; the English
-`en` strings stay plain because the Host matches them against the PDF text.
-Equation blocks may put LaTeX in `text`, and figure/table captions render the
-same markup. The `paper-reader` skill instructs the translator to keep formulas
-as LaTeX and emphasis as Markdown.
+也可以手动处理:把 PDF 放进 [`uploads/`](uploads/README.md),然后对 DSH 说:
 
-Clicking a figure/table's minimum rectangle in the PDF scrolls the Chinese
-column to its translated caption note; if a caption note was not placed, the
-reader falls back to the section whose page range contains the media.
+```text
+用 paper-reader 读这篇论文:uploads/your-paper.pdf
+```
 
-## What is translated
+## 🧠 工作原理
 
-| Material | Treatment |
-| --- | --- |
-| Title, subtitle, headings, abstract, body and appendix prose | Sentence-by-sentence English/Chinese pairs |
-| Figures, tables, display equations, pseudocode listings | Original, not translated |
-| References, acknowledgements, running headers, page numbers, appendix TOC | Omitted by default |
+```mermaid
+flowchart LR
+    A[上传 PDF] --> B[Poppler 提取文本和几何信息]
+    B --> C[生成英文骨架 skeleton]
+    C --> D[切成 60-100 条的 chunk]
+    D --> E[并行翻译 DSH / 子代理]
+    E --> F[合并并校验 paper-reader/v1]
+    F --> G[paper_reader_publish 发布]
+    G --> H[句子到 PDF 区域映射]
+    H --> I[阅读器展示]
+    D -. 首块优先 .-> J[发布草稿]
+    J --> I
+    E -. 每一波 .-> J
+```
 
-The validation boundary rejects a paper where any prose sentence lacks exactly
-one Chinese counterpart, or where a figure/table carries a translated field.
-PDF-backed editions additionally render page images and normalized source
-rectangles; a sentence that cannot be located still has its translation, but
-the PDF pane cannot highlight it until its source text is corrected.
+```mermaid
+sequenceDiagram
+    participant U as 用户
+    participant P as 面板 client.js
+    participant H as Host index.js
+    participant S as paper-reader skill
+    U->>P: 上传 PDF
+    P->>H: 创建导入会话
+    H->>S: 触发 skill
+    S->>H: 发布草稿 draft
+    P-->>H: 轮询文库
+    S->>H: 分波发布进度
+    S->>H: 发布完整版
+    H-->>P: 完整版替换草稿
+```
 
-The bundled skill translates in chunks rather than sentence by sentence. It
-writes an English skeleton once, splits the remaining work into 60–100-item chunk
-files, optionally runs those chunks in parallel with subagents, reuses translations
-whose English source did not change, and merges the result before publishing. See
-`skills/paper-reader/references/translation-pipeline.md` for the exact workflow.
+### 项目结构
 
-## Architecture
+```text
+.
+├── index.js              # Host 入口:HTTP 路由、发布工具、skill 注册
+├── client.js             # Web 面板:文库、阅读器、PDF 查看器、提问卡片
+├── lib/
+│   ├── http.js           # 同源只读 API、Range 流式响应、PDF 上传
+│   ├── library.js        # 文库存储、发布流水线、元数据 sidecar
+│   ├── paper-schema.js   # paper-reader/v1 校验边界
+│   └── pdf-layout.js     # Poppler 文本几何、页面渲染、句子到区域映射
+├── skills/paper-reader/  # 内置 skill(提取、分块翻译、合并脚本)
+├── locale/               # 中英文界面文案
+├── seed/                 # 首次启用写入的示例论文
+├── uploads/              # 手动上传目录(内容被 .gitignore 忽略)
+├── docs/                 # 文档与图片素材
+├── cordis.patch.yml      # DSH 插件注册补丁
+└── package.json
+```
 
-| File | Responsibility |
-| --- | --- |
-| `index.js` | Host wiring: HTTP route registration, the `paper_reader_publish` tool, and the bundled skill. |
-| `lib/library.js` | Library storage, publish pipeline, mutation queue, parsed-document cache, and the small `.meta.json` sidecars that make library listing cheap. |
-| `lib/pdf-layout.js` | Poppler text geometry, page rendering, and sentence-to-region mapping. |
-| `lib/paper-schema.js` | The single `paper-reader/v1` validation boundary. |
-| `lib/http.js` | Same-origin read-only API, streaming asset responses with range support, and streamed PDF uploads. |
-| `client.js` | The single lazy-loaded Web panel module: library, reader, PDF viewer, ask card, and import progress. |
+## 📐 翻译规则
 
-The panel is not a separate build: `client.js` registers one module factory with the
-Host's Client loader. The Host never folds paper content into a Session, and the
-library route reads metadata sidecars instead of re-parsing every stored paper.
+| 内容 | 处理方式 |
+|---|---|
+| 标题、副标题、章节标题、摘要、正文和附录 | 逐句中英对照 |
+| 图、表、独立公式、伪代码 | 保留原样,不翻译 |
+| 参考文献、致谢、页眉页码、附录目录 | 默认省略 |
 
-## Data and privacy
+校验边界会拒绝以下论文:任何正文句子没有恰好一条中文译文,或图表带有译文字段。无法定位到 PDF 的句子仍保留译文,但无法高亮,需要修正其英文原文后重新发布。
 
-- Library files live under `$DSH_HOME/paper-reader/` (default
-  `~/.dsh/paper-reader/`), not in the Session log.
-- The reader panel fetches its content over a same-origin, read-only route at
-  `/paper-reader/api/`. It is not an authenticated multi-user API; keep the Web
-  Host on loopback, or protect it the same way you protect the rest of DSH.
-- The Host does not upload paper content or call a separate translation
-  service. DSH itself performs extraction and translation while following the
-  skill; that is ordinary model work, so the text you ask it to translate is
-  handled under your configured model provider's data policy.
-- Deleting a file from the library folder removes that paper from the panel.
-  Uninstalling the bundle leaves the library in place.
+## 🔒 数据与隐私
 
-## Layout and artwork
+- 文库位于 `$DSH_HOME/paper-reader/`(默认 `~/.dsh/paper-reader/`),不写入会话日志。
+- 面板通过同源只读路由 `/paper-reader/api/` 取数。它**不是**带鉴权的多用户 API,请让 Web Host 只监听回环地址,或按保护 DSH 的方式保护它。
+- 本插件不上传论文,也不调用独立的翻译服务。翻译由 DSH 按 skill 完成,属于普通的模型调用,受你所配置模型服务商的数据政策约束。
+- 从文库目录删除文件,论文就会从面板中消失;卸载插件不会删除文库。
 
-The editorial layout is inspired by the article pages at
-[`claude.com/resources/articles`](https://claude.com/resources/articles):
-serif display headings, generous margins, a contents rail, and restrained
-rules. No Claude artwork, typeface, CSS, or other assets are copied. The panel
-uses its own warm paper canvas (cream in light mode, deep warm charcoal in dark
-mode) with a terracotta accent; controls inside the panel follow that canvas,
-while the surrounding DSH chrome keeps the host theme.
-The icon is original SVG artwork for this bundle. The sample's Transformer diagram is an original illustrative rendering for the demo, not the paper's published figure; the caption says so.
+## ⚠️ 限制
 
-## Limitations
+- 依赖 Poppler。扫描版 PDF 需要先做 OCR 或视觉识别。
+- PDF 以页面图片加可点击区域的形式显示,图片本身不是可选中的文本层,中文译文可以正常选中。
+- PDF 版本上限 **100 页 / 80 MiB**。
+- 目前只支持 英文 → 中文。
+- 只能在 Web 版 DSH 中使用,需要 `/paper-reader` 路由。
 
-- The included extractor and PDF view depend on Poppler (`pdftotext`,
-  `pdftoppm`). Scanned PDFs require OCR or vision before authoring.
-- PDF pages are displayed as images with clickable sentence regions. The
-  Chinese text supports normal browser text selection; the PDF image itself
-  does not become a selectable text layer.
-- PDF-backed editions are capped at 100 pages and 80 MiB for the source PDF.
-- The schema is deliberately two-language (`en` + `zh`). Other target languages
-  are not configurable.
-- In text-only editions, figures are displayed only when the skill attaches a
-  render or crop. PDF-backed editions show the original page images instead.
-- The reader is a Web UI panel. It requires the Web host and its `/paper-reader`
-  route.
+## 🎨 设计说明
 
-## Ask about a passage
+阅读页的版式参考了长文阅读站点的编辑式排版:衬线标题、宽松页边距、目录栏和克制的分隔线。没有复制任何第三方图稿、字体、CSS 或资源。面板采用自己的暖纸色画布(浅色为奶油色,深色为暖炭色)加陶土色点缀。图标是本项目原创 SVG,示例中的 Transformer 图是演示用的原创示意图,不是论文原图。
 
-Select text in the Chinese column and right-click to open a selection-anchored
-warm-paper card directly beside the text. The card offers Copy, a compact question composer, and the answer in the same place. The selected translation,
-corresponding English sentences, nearby figure/table references, and cropped
-PDF figure/table images are sent to the current DSH conversation; the answer
-also remains in that chat. The paper itself is never modified.
+中文正文使用系统 CJK 无衬线字体栈(Noto Sans SC / 思源黑体 / 苹方 / 微软雅黑),行高 1.8,首行缩进两字,完全离线、加载很快。
 
-## Typeface
+## 📸 素材拍摄指南
 
-Chinese body copy uses the system CJK sans stack (Noto Sans SC / Source Han
-Sans / PingFang SC / Microsoft YaHei) at a comfortable size and leading, with
-a two-character paragraph indent. This keeps the page fast and fully offline
-while remaining clearer for dense academic text.
+README 引用的图片放在 [`docs/images/`](docs/images/),请按下表命名:
+
+| 文件 | 内容 | 建议 |
+|---|---|---|
+| `hero.gif` | 完整演示:上传、阅读、点击定位 | 10–15 秒,宽度 1280 |
+| `library.png` | 论文文库页 | 展示多张论文卡片和进度 |
+| `reader.png` | 双栏阅读器 | 左中文、右 PDF,选中一句 |
+| `click-locate.gif` | 点击中文句子后 PDF 高亮 | 5–8 秒 |
+| `streaming.gif` | 草稿逐步补全 | 可加速录制 |
+| `ask-card.png` | 划词右键提问卡片 | 含问题和回答 |
+
+录屏工具推荐 [ScreenToGif](https://www.screentogif.com/)(Windows)、[Peek](https://github.com/phw/peek)(Linux)、[Kap](https://getkap.co/)(macOS)。用 `gifsicle -O3 --lossy=80` 压缩,单个 GIF 尽量控制在 5 MB 以内。
+
+## 🤝 贡献
+
+欢迎提交 Issue 和 PR。仓库只维护代码层面的内容,运行时数据(`.dsh-paper-reader/`、`uploads/` 下的 PDF)已被忽略,请勿提交论文文件。
+
+## 📄 许可证
+
+[MIT](LICENSE)
