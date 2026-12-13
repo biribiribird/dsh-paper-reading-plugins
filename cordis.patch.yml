@@ -1,0 +1,4 @@
+# Paper Reader — host, HTTP library, publish tool, and paper-reader skill.
+- insert:
+    - id: paper-reader
+      name: '@local/dsh-paper-reader'

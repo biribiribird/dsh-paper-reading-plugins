@@ -1,0 +1,14 @@
+# Runtime data (papers, PDFs, intermediate artifacts)
+.dsh-paper-reader/
+uploads/*
+!uploads/README.md
+
+# Python / Node / OS / editor
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env

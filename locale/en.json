@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Paper Reader",
+    "description": "Read a paper as a natural Chinese article with the original PDF pages in a right-hand sidebar. Click a Chinese sentence to highlight its source region; figures, tables, and equations stay original. The bundled paper-reader skill extracts and translates a PDF, then publishes it to the Paper Reader entry in the left sidebar."
+  }
+}

@@ -1,0 +1,225 @@
+{
+  "schemaVersion": 1,
+  "id": "attention-is-all-you-need",
+  "title": {
+    "en": "Attention Is All You Need",
+    "zh": "注意力就是你所需要的一切"
+  },
+  "subtitle": {
+    "en": "A sentence-aligned reading sample from the 2017 Transformer paper.",
+    "zh": "摘自 2017 年 Transformer 论文的逐句对照阅读样本。"
+  },
+  "authors": [
+    "Ashish Vaswani",
+    "Noam Shazeer",
+    "Niki Parmar",
+    "Jakob Uszkoreit",
+    "Llion Jones",
+    "Aidan N. Gomez",
+    "Łukasz Kaiser",
+    "Illia Polosukhin"
+  ],
+  "venue": "NeurIPS 2017",
+  "year": 2017,
+  "source": {
+    "file": "1706.03762.pdf",
+    "url": "https://arxiv.org/abs/1706.03762",
+    "note": "Demo excerpt. The full paper is available from arXiv."
+  },
+  "demo": true,
+  "sections": [
+    {
+      "id": "abstract",
+      "heading": {
+        "en": "Abstract",
+        "zh": "摘要"
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences": [
+            {
+              "id": "abstract-s1",
+              "en": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder.",
+              "zh": "主流的序列转换模型建立在复杂的循环或卷积神经网络之上，这些网络包含编码器和解码器。"
+            },
+            {
+              "id": "abstract-s2",
+              "en": "The best performing models also connect the encoder and decoder through an attention mechanism.",
+              "zh": "表现最好的模型还会通过注意力机制连接编码器和解码器。"
+            },
+            {
+              "id": "abstract-s3",
+              "en": "We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.",
+              "zh": "我们提出一种全新的简单网络架构——Transformer，它完全基于注意力机制，彻底摒弃了循环和卷积。"
+            },
+            {
+              "id": "abstract-s4",
+              "en": "Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train.",
+              "zh": "在两个机器翻译任务上的实验表明，这些模型在质量上更优，同时具有更强的并行性，训练所需时间也显著减少。"
+            },
+            {
+              "id": "abstract-s5",
+              "en": "Our model achieves 28.4 BLEU on the WMT 2014 English-to-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU.",
+              "zh": "我们的模型在 WMT 2014 英德翻译任务上取得 28.4 BLEU，比此前的最佳结果（包括集成模型）高出 2 BLEU 以上。"
+            },
+            {
+              "id": "abstract-s6",
+              "en": "On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature.",
+              "zh": "在 WMT 2014 英法翻译任务上，我们的模型在 8 块 GPU 上训练 3.5 天后，创造了 41.8 的单模型最优 BLEU 成绩，训练成本仅为文献中最佳模型的一小部分。"
+            },
+            {
+              "id": "abstract-s7",
+              "en": "We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+              "zh": "我们还成功地将 Transformer 应用于训练数据充足和有限两种情形下的英语成分句法分析，表明它能很好地泛化到其他任务。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "heading": {
+        "en": "1 Introduction",
+        "zh": "1 引言"
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences": [
+            {
+              "id": "intro-s1",
+              "en": "Recurrent neural networks, long short-term memory [13] and gated recurrent [7] neural networks in particular, have been firmly established as state-of-the-art approaches in sequence modeling and transduction problems such as language modeling and machine translation [35, 2, 5].",
+              "zh": "循环神经网络，尤其是长短期记忆网络 [13] 和门控循环神经网络 [7]，已被牢固确立为语言建模和机器翻译等序列建模与转换问题的最先进方法 [35, 2, 5]。"
+            },
+            {
+              "id": "intro-s2",
+              "en": "Recurrent models typically factor computation along the symbol positions of the input and output sequences.",
+              "zh": "循环模型通常沿输入和输出序列的符号位置分解计算。"
+            },
+            {
+              "id": "intro-s3",
+              "en": "This inherently sequential nature precludes parallelization within training examples, which becomes critical at longer sequence lengths, as memory constraints limit batching across examples.",
+              "zh": "这种固有的顺序性阻碍了训练样本内部的并行化；随着序列变长，这一点尤为关键，因为内存限制会限制跨样本的批处理。"
+            },
+            {
+              "id": "intro-s4",
+              "en": "Attention mechanisms have become an integral part of compelling sequence modeling and transduction models in various tasks, allowing modeling of dependencies without regard to their distance in the input or output sequences [2, 19].",
+              "zh": "注意力机制已成为各种任务中强有力的序列建模与转换模型不可或缺的一部分，它使模型能够建模依赖关系，而不必考虑这些依赖在输入或输出序列中的距离 [2, 19]。"
+            },
+            {
+              "id": "intro-s5",
+              "en": "In this work we propose the Transformer, a model architecture eschewing recurrence and instead relying entirely on an attention mechanism to draw global dependencies between input and output.",
+              "zh": "在这项工作中，我们提出 Transformer，这是一种摒弃循环、完全依靠注意力机制来建立输入与输出之间全局依赖关系的模型架构。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "heading": {
+        "en": "3 Model Architecture",
+        "zh": "3 模型架构"
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences": [
+            {
+              "id": "arch-s1",
+              "en": "The Transformer follows this overall architecture using stacked self-attention and point-wise, fully connected layers for both the encoder and decoder, shown in the left and right halves of Figure 1, respectively.",
+              "zh": "Transformer 采用这一整体架构，在编码器和解码器中都使用堆叠的自注意力层与逐位置全连接层；图 1 的左半部分和右半部分分别展示了它们。"
+            },
+            {
+              "id": "arch-s2",
+              "en": "The encoder is composed of a stack of N = 6 identical layers.",
+              "zh": "编码器由 N = 6 个相同层堆叠而成。"
+            },
+            {
+              "id": "arch-s3",
+              "en": "Each layer has two sub-layers.",
+              "zh": "每一层包含两个子层。"
+            },
+            {
+              "id": "arch-s4",
+              "en": "The first is a multi-head self-attention mechanism, and the second is a simple, position-wise fully connected feed-forward network.",
+              "zh": "第一个是多头自注意力机制，第二个是简单的逐位置全连接前馈网络。"
+            },
+            {
+              "id": "arch-s5",
+              "en": "We employ a residual connection [11] around each of the two sub-layers, followed by layer normalization [1].",
+              "zh": "我们在两个子层周围都使用残差连接 [11]，随后进行层归一化 [1]。"
+            },
+            {
+              "id": "arch-s6",
+              "en": "That is, the output of each sub-layer is LayerNorm(x + Sublayer(x)), where Sublayer(x) is the function implemented by the sub-layer itself.",
+              "zh": "也就是说，每个子层的输出为 LayerNorm(x + Sublayer(x))，其中 Sublayer(x) 是该子层自身实现的函数。"
+            }
+          ]
+        },
+        {
+          "kind": "figure",
+          "label": "Figure 1",
+          "caption": "The Transformer — model architecture. Illustrative rendering for this demo.",
+          "alt": "A simplified diagram of the Transformer encoder and decoder stacks with multi-head attention, feed-forward layers, residual connections, and positional encoding.",
+          "asset": "attention-figure.svg"
+        }
+      ]
+    },
+    {
+      "id": "results",
+      "heading": {
+        "en": "6 Results",
+        "zh": "6 结果"
+      },
+      "blocks": [
+        {
+          "kind": "paragraph",
+          "sentences": [
+            {
+              "id": "results-s1",
+              "en": "We evaluate the Transformer on the WMT 2014 English-to-German translation task, which consists of about 4.5 million sentence pairs, and on the WMT 2014 English-to-French translation task, which consists of 36 million sentences.",
+              "zh": "我们在 WMT 2014 英德翻译任务和 WMT 2014 英法翻译任务上评估 Transformer；前者包含约 450 万句对，后者包含 3600 万句。"
+            },
+            {
+              "id": "results-s2",
+              "en": "On the WMT 2014 English-to-German translation task, the big transformer model outperforms the best previously reported models (including ensembles) by more than 2.0 BLEU, establishing a new state-of-the-art BLEU score of 28.4.",
+              "zh": "在 WMT 2014 英德翻译任务上，大型 Transformer 模型比此前报告的最佳模型（包括集成模型）高出 2.0 BLEU 以上，创造了 28.4 的 BLEU 新纪录。"
+            },
+            {
+              "id": "results-s3",
+              "en": "On the WMT 2014 English-to-French translation task, our big model achieves a BLEU score of 41.8, outperforming all of the previously published single models, at less than 1/4 the training cost of the previous state-of-the-art model.",
+              "zh": "在 WMT 2014 英法翻译任务上，我们的大型模型取得 41.8 BLEU，超越此前发表的所有单模型，而训练成本不到此前最先进模型的四分之一。"
+            }
+          ]
+        },
+        {
+          "kind": "table",
+          "label": "Table 1",
+          "caption": "The Transformer achieves better BLEU scores than previous state-of-the-art models on the English-to-German and English-to-French newstest2014 tests at a fraction of the training cost.",
+          "header": [
+            "Model",
+            "EN-DE BLEU",
+            "EN-FR BLEU",
+            "Training cost (FLOPs)"
+          ],
+          "rows": [
+            [
+              "Transformer (base)",
+              "27.3",
+              "38.1",
+              "3.3 × 10^18"
+            ],
+            [
+              "Transformer (big)",
+              "28.4",
+              "41.8",
+              "2.3 × 10^19"
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
