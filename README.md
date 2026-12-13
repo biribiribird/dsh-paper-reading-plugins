@@ -72,7 +72,7 @@ brew install poppler
 ### 安装
 
 ```bash
-git clone https://github.com/<你的用户名>/paper-reading-plugins.git
+git clone https://github.com/biribiribird/dsh-paper-reading-plugins.git
 ```
 
 然后在 DSH 中把本目录作为 bundle 启用。`cordis.patch.yml` 会把插件注册为 `@local/dsh-paper-reader`:
