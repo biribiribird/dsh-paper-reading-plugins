@@ -14,8 +14,7 @@
 ![platform](https://img.shields.io/badge/platform-DSH%20Web-orange)
 ![lang](https://img.shields.io/badge/translation-EN%20→%20中文-brightgreen)
 
-<!-- 主视觉:请替换为真实截图或 GIF,见下方「素材拍摄指南」 -->
-<img src="docs/images/hero.gif" width="880" alt="Paper Reader 演示" />
+<img src="docs/images/reader.jpg" width="880" alt="Paper Reader 双栏阅读" />
 
 </div>
 
@@ -38,27 +37,23 @@
 
 ## 🖼️ 效果展示
 
-> 下面的图片需要你自己截取,位置和命名见[素材拍摄指南](#-素材拍摄指南)。
-
 ### 1. 论文文库
 
-<img src="docs/images/library.png" width="860" alt="论文文库" />
+首页显示书架、句对照总数和「添加论文」入口,支持拖拽上传 PDF。
 
-### 2. 双栏对照阅读
+<img src="docs/images/library.jpg" width="860" alt="论文文库" />
 
-<img src="docs/images/reader.png" width="860" alt="双栏阅读器" />
+### 2. 双栏对照阅读与原文定位
 
-### 3. 点击中文句子,定位 PDF 原文
+左侧是中文译文,右侧是原版 PDF。点击一句中文,右侧会用红框标出对应的英文原文。
 
-<img src="docs/images/click-locate.gif" width="860" alt="点击定位" />
+<img src="docs/images/reader.jpg" width="860" alt="双栏阅读器" />
 
-### 4. 流式翻译:草稿逐步补全
+### 3. 划词提问
 
-<img src="docs/images/streaming.gif" width="860" alt="流式翻译" />
+选中译文后右键,会在选区旁弹出提问卡片。所选段落对应的全部英文句子在 PDF 中同时高亮。
 
-### 5. 划词提问
-
-<img src="docs/images/ask-card.png" width="860" alt="划词提问" />
+<img src="docs/images/ask-card.jpg" width="860" alt="划词提问" />
 
 ## 🚀 快速开始
 
@@ -186,21 +181,6 @@ sequenceDiagram
 阅读页的版式参考了长文阅读站点的编辑式排版:衬线标题、宽松页边距、目录栏和克制的分隔线。没有复制任何第三方图稿、字体、CSS 或资源。面板采用自己的暖纸色画布(浅色为奶油色,深色为暖炭色)加陶土色点缀。图标是本项目原创 SVG,示例中的 Transformer 图是演示用的原创示意图,不是论文原图。
 
 中文正文使用系统 CJK 无衬线字体栈(Noto Sans SC / 思源黑体 / 苹方 / 微软雅黑),行高 1.8,首行缩进两字,完全离线、加载很快。
-
-## 📸 素材拍摄指南
-
-README 引用的图片放在 [`docs/images/`](docs/images/),请按下表命名:
-
-| 文件 | 内容 | 建议 |
-|---|---|---|
-| `hero.gif` | 完整演示:上传、阅读、点击定位 | 10–15 秒,宽度 1280 |
-| `library.png` | 论文文库页 | 展示多张论文卡片和进度 |
-| `reader.png` | 双栏阅读器 | 左中文、右 PDF,选中一句 |
-| `click-locate.gif` | 点击中文句子后 PDF 高亮 | 5–8 秒 |
-| `streaming.gif` | 草稿逐步补全 | 可加速录制 |
-| `ask-card.png` | 划词右键提问卡片 | 含问题和回答 |
-
-录屏工具推荐 [ScreenToGif](https://www.screentogif.com/)(Windows)、[Peek](https://github.com/phw/peek)(Linux)、[Kap](https://getkap.co/)(macOS)。用 `gifsicle -O3 --lossy=80` 压缩,单个 GIF 尽量控制在 5 MB 以内。
 
 ## 🤝 贡献
 
